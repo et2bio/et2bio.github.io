@@ -321,6 +321,100 @@
       line-height: 1.5;
     }
 
+    /* 견적 문의 폼 */
+    .quote-form-wrap {
+      max-width: 960px;
+      margin: 40px auto 0;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 40px 36px;
+      text-align: left;
+    }
+
+    .quote-form-wrap h3 {
+      font-size: 1.3rem;
+      color: var(--primary);
+      margin-bottom: 6px;
+      font-weight: 800;
+    }
+
+    .quote-form-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .form-group label .req {
+      color: #dc2626;
+      margin-left: 2px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      color: var(--text-main);
+      background: #ffffff;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(0, 75, 147, 0.1);
+    }
+
+    .form-group textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .form-submit-btn {
+      width: 100%;
+      margin-top: 24px;
+      padding: 15px 24px;
+      background-color: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.02rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .form-submit-btn:hover {
+      background-color: var(--primary-dark);
+    }
+
     /* 하단 푸터 */
     footer {
       background: #0f172a;
@@ -341,6 +435,8 @@
       .logo-sub { display: none; }
       nav a { margin-left: 16px; font-size: 0.9rem; }
       .about-box { padding: 30px 20px; }
+      .quote-form-wrap { padding: 28px 20px; }
+      .form-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -417,6 +513,8 @@
           <p>세포 배양, 분자생물학, 분석 실험에 요구되는 글로벌 메이저 브랜드의 연구용 시약, 표준품, 필터 및 범용 실험실 소모품을 원스톱 견적으로 신속하게 조달합니다.</p>
         </div>
       </div>
+
+      <!-- 브랜드 이미지 -->
       <div style="text-align: center; margin-top: 40px;">
         <img src="BRAND.jpg" alt="이티투바이오 주요 취급 브랜드" style="width: 100%; max-width: 960px; border-radius: 12px; border: 1px solid var(--border);" />
       </div>
@@ -428,7 +526,7 @@
     <div class="container">
       <div class="section-title">
         <h2>견적 문의 및 오시는 길</h2>
-        <p>제품 사양 확인, 견적 요청, 납기 문의는 아래 연락처로 편하게 문의해 주세요.</p>
+        <p>제품 사양 확인, 견적 요청, 납기 문의는 아래 연락처 또는 온라인 폼으로 편하게 문의해 주세요.</p>
       </div>
       <div class="contact-grid">
         <div class="contact-item">
@@ -444,8 +542,60 @@
         <div class="contact-item">
           <strong>오시는 길</strong>
           <span>부산광역시 사하구 낙동대로 571<br />3층 302호 이티투바이오</span>
-          <span class="contact-sub">부산 다정한의원 건물 (상일빌딩)</span>
+          <span class="contact-sub">부산 지하철 1호선 하단역 인근</span>
         </div>
+      </div>
+
+      <!-- 온라인 견적 요청 폼 -->
+      <div class="quote-form-wrap">
+        <h3>온라인 견적 요청</h3>
+        <p class="quote-form-desc">아래 내용을 작성해 보내주시면 담당자 확인 후 입력하신 이메일/연락처로 신속히 회신드리겠습니다.</p>
+
+        <form action="https://formsubmit.co/info@et2bio.co.kr" method="POST">
+          <input type="hidden" name="_subject" value="[이티투바이오 홈페이지] 새로운 견적 요청이 도착했습니다" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="_captcha" value="false" />
+          <input type="hidden" name="_next" value="https://et2bio.co.kr/#contact" />
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="company">소속 회사 / 기관명 <span class="req">*</span></label>
+              <input type="text" id="company" name="소속회사" placeholder="예: (주)○○바이오 / ○○대학교" required />
+            </div>
+
+            <div class="form-group">
+              <label for="position">소속 부서 / 직책</label>
+              <input type="text" id="position" name="소속직책" placeholder="예: 연구개발팀 / 대리" />
+            </div>
+
+            <div class="form-group">
+              <label for="name">담당자 성함 <span class="req">*</span></label>
+              <input type="text" id="name" name="담당자명" placeholder="예: 홍길동" required />
+            </div>
+
+            <div class="form-group">
+              <label for="phone">연락처 <span class="req">*</span></label>
+              <input type="tel" id="phone" name="연락처" placeholder="예: 010-1234-5678" required />
+            </div>
+
+            <div class="form-group">
+              <label for="email">회신받을 이메일 <span class="req">*</span></label>
+              <input type="email" id="email" name="이메일" placeholder="예: name@company.co.kr" required />
+            </div>
+
+            <div class="form-group">
+              <label for="enduser">엔드유저 (End-User / 최종 사용자)</label>
+              <input type="text" id="enduser" name="엔드유저" placeholder="예: ○○연구소 / ○○병원 (동일 시 생략 가능)" />
+            </div>
+
+            <div class="form-group full">
+              <label for="items">요청 품목 및 수량 (제조사, Cat. No. 등) <span class="req">*</span></label>
+              <textarea id="items" name="요청품목_및_문의내용" placeholder="예)&#10;- Eppendorf Research plus 100-1000 µL / 2ea&#10;- epT.I.P.S. / 10box&#10;- 희망 납기일 또는 기타 요청사항" required></textarea>
+            </div>
+          </div>
+
+          <button type="submit" class="form-submit-btn">견적 요청 보내기</button>
+        </form>
       </div>
     </div>
   </section>
