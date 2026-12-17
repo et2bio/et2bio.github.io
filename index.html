@@ -526,32 +526,15 @@
     <div class="container">
       <div class="section-title">
         <h2>견적 문의 및 오시는 길</h2>
-        <p>제품 사양 확인, 견적 요청, 납기 문의는 아래 연락처 또는 온라인 폼으로 편하게 문의해 주세요.</p>
-      </div>
-      <div class="contact-grid">
-        <div class="contact-item">
-          <strong>전화 상담</strong>
-          <a href="tel:051-323-0464">051-323-0464</a>
-          <span class="contact-sub">평일(월~목) 09:00 ~ 18:00<br />금요일 09:00 ~ 17:00</span>
-        </div>
-        <div class="contact-item">
-          <strong>이메일 견적 문의</strong>
-          <a href="mailto:info@et2bio.co.kr">info@et2bio.co.kr</a>
-          <span class="contact-sub">카탈로그 번호(Cat. No.) 기재 시 빠른 회신</span>
-        </div>
-        <div class="contact-item">
-          <strong>오시는 길</strong>
-          <span>부산광역시 사하구 낙동대로 571<br />3층 302호 이티투바이오</span>
-          <span class="contact-sub">부산 지하철 1호선 하단역 인근</span>
-        </div>
+        <p>제품 사양 확인, 견적 요청, 납기 문의는 아래 온라인 폼 또는 연락처로 편하게 문의해 주세요.</p>
       </div>
 
-      <!-- 온라인 견적 요청 폼 -->
-      <div class="quote-form-wrap">
+      <!-- 1. 온라인 견적 요청 폼 (위쪽 배치) -->
+      <div class="quote-form-wrap" style="margin-top: 0;">
         <h3>온라인 견적 요청</h3>
         <p class="quote-form-desc">아래 내용을 작성해 보내주시면 담당자 확인 후 입력하신 이메일/연락처로 신속히 회신드리겠습니다.</p>
 
-               <form action="https://formspree.io/f/xeakzdpl" method="POST">
+        <form action="https://formspree.io/f/xeakzdpl" method="POST">
           <input type="hidden" name="_subject" value="[이티투바이오 홈페이지] 새로운 견적 요청이 도착했습니다" />
 
           <div class="form-grid">
@@ -594,8 +577,28 @@
           <button type="submit" class="form-submit-btn">견적 요청 보내기</button>
         </form>
       </div>
+
+      <!-- 2. 전화·이메일·오시는 길 (아래쪽 배치) -->
+      <div class="contact-grid" style="margin-top: 40px;">
+        <div class="contact-item">
+          <strong>전화 상담</strong>
+          <a href="tel:051-323-0464">051-323-0464</a>
+          <span class="contact-sub">평일(월~목) 09:00 ~ 18:00<br />금요일 09:00 ~ 17:00</span>
+        </div>
+        <div class="contact-item">
+          <strong>이메일 견적 문의</strong>
+          <a href="mailto:info@et2bio.co.kr">info@et2bio.co.kr</a>
+          <span class="contact-sub">카탈로그 번호(Cat. No.) 기재 시 빠른 회신</span>
+        </div>
+        <div class="contact-item">
+          <strong>오시는 길</strong>
+          <span>부산광역시 사하구 낙동대로 571<br />3층 302호 이티투바이오</span>
+          <span class="contact-sub">부산 지하철 1호선 하단역 인근</span>
+        </div>
+      </div>
     </div>
   </section>
+
 
   <!-- 하단 푸터 -->
   <footer>
